@@ -1,3 +1,4 @@
+import { matchesContactQuery } from "@/lib/contactSearch";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { jwtDecode } from "jwt-decode";
 import {
@@ -189,12 +190,13 @@ export default function SpeakerCRM() {
   }, [load]);
 
   const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    if (!q) return speakers;
+    if (!search.trim()) return speakers;
     return speakers.filter((s) =>
-      [s.name, s.email, s.organization, s.title, s.expertise]
-        .filter(Boolean)
-        .some((v) => String(v).toLowerCase().includes(q)),
+      matchesContactQuery(
+        search,
+        [s.name, s.email, s.organization, s.title, s.expertise],
+        [s.phone],
+      ),
     );
   }, [speakers, search]);
 
@@ -330,7 +332,7 @@ export default function SpeakerCRM() {
             <div className="relative w-full sm:w-64">
               <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
               <Input
-                placeholder={t("Search name, email, company...")}
+                placeholder={t("Search name, email, phone, company...")}
                 className="pl-8"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}

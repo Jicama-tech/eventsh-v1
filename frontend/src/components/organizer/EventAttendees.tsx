@@ -1,5 +1,6 @@
 // File: src/components/DashboardTabs/EventAttendees.tsx
 
+import { matchesContactQuery } from "@/lib/contactSearch";
 import { AgentFilterSelect } from "./AgentFilterSelect";
 import {
   ReferralChangeControl,
@@ -2085,13 +2086,11 @@ const EventAttendees: React.FC<EventAttendeesProps> = ({ setShowAddEvent }) => {
   const filteredEventTickets = eventTickets.filter((ticket) => {
     return (
       matchesAgent(ticket, agentFilter) &&
-      (ticketFilter === "" ||
-        ticket.customerName
-          .toLowerCase()
-          .includes(ticketFilter.toLowerCase()) ||
-        ticket.customerEmail
-          .toLowerCase()
-          .includes(ticketFilter.toLowerCase())) &&
+      matchesContactQuery(
+        ticketFilter,
+        [ticket.customerName, ticket.customerEmail],
+        [ticket.customerWhatsapp, (ticket as any).customerPhone],
+      ) &&
       (attendeesFilter === "" ||
         (attendeesFilter === "present"
           ? ticket.attendance
@@ -2163,7 +2162,7 @@ const EventAttendees: React.FC<EventAttendeesProps> = ({ setShowAddEvent }) => {
         <Label htmlFor="ticket-filter">{t("Search Customers:")}</Label>
         <Input
           id="ticket-filter"
-          placeholder={t("Filter by name or email...")}
+          placeholder={t("Filter by name, email or phone...")}
           value={ticketFilter}
           onChange={(e) => setTicketFilter(e.target.value)}
           className="w-64"
@@ -2223,23 +2222,32 @@ const EventAttendees: React.FC<EventAttendeesProps> = ({ setShowAddEvent }) => {
   // Exhibitors: filter by name/business/email + booking status + payment.
   const filteredStalls = stalls.filter((s: any) => {
     if (!matchesAgent(s, agentFilter)) return false;
-    const q = exhibitorSearch.trim().toLowerCase();
-    if (q) {
+    if (exhibitorSearch.trim()) {
       const v = s.shopkeeperId || {};
-      const hay = [
-        v.name,
-        v.shopName,
-        v.businessName,
-        v.email,
-        s.nameOfApplicant,
-        s.brandName,
-        s.businessName,
-        s.email,
-      ]
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase();
-      if (!hay.includes(q)) return false;
+      if (
+        !matchesContactQuery(
+          exhibitorSearch,
+          [
+            v.name,
+            v.shopName,
+            v.businessName,
+            v.email,
+            s.nameOfApplicant,
+            s.brandName,
+            s.businessName,
+            s.email,
+          ],
+          [
+            v.phone,
+            v.whatsappNumber,
+            v.whatsAppNumber,
+            s.phone,
+            s.whatsappNumber,
+            s.whatsAppNumber,
+          ],
+        )
+      )
+        return false;
     }
     if (
       exhibitorStatusFilter !== "all" &&
@@ -2290,19 +2298,15 @@ const EventAttendees: React.FC<EventAttendeesProps> = ({ setShowAddEvent }) => {
   // Speakers: filter by name/org/email/topic + request status.
   const filteredSpeakers = eventSpeakers.filter((req: any) => {
     if (!matchesAgent(req, agentFilter)) return false;
-    const q = speakerSearch.trim().toLowerCase();
-    if (q) {
-      const hay = [
-        req.name,
-        req.organization,
-        req.email,
-        req.title,
-        req.sessions?.[0]?.topic,
-      ]
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase();
-      if (!hay.includes(q)) return false;
+    if (speakerSearch.trim()) {
+      if (
+        !matchesContactQuery(
+          speakerSearch,
+          [req.name, req.organization, req.email, req.title, req.sessions?.[0]?.topic],
+          [req.phone, req.whatsappNumber, req.whatsAppNumber],
+        )
+      )
+        return false;
     }
     if (
       speakerStatusFilter !== "all" &&
@@ -3297,7 +3301,7 @@ const EventAttendees: React.FC<EventAttendeesProps> = ({ setShowAddEvent }) => {
                           {/* Exhibitors filter — search + status + payment. */}
                           <div className="flex flex-wrap items-center gap-3 mb-4">
                             <Input
-                              placeholder={t("Search exhibitor, business or email\u2026")}
+                              placeholder={t("Search name, business, email or phone\u2026")}
                               value={exhibitorSearch}
                               onChange={(e) => setExhibitorSearch(e.target.value)}
                               className="w-64"
@@ -3665,7 +3669,7 @@ const EventAttendees: React.FC<EventAttendeesProps> = ({ setShowAddEvent }) => {
                           {/* Speakers filter — search + request status. */}
                           <div className="flex flex-wrap items-center gap-3 mb-4">
                             <Input
-                              placeholder={t("Search speaker, org, email or topic\u2026")}
+                              placeholder={t("Search speaker, org, email, phone or topic\u2026")}
                               value={speakerSearch}
                               onChange={(e) => setSpeakerSearch(e.target.value)}
                               className="w-64"
