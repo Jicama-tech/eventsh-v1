@@ -1,5 +1,6 @@
 // File: src/components/DashboardTabs/MyEventUsers.tsx
 
+import { matchesContactQuery } from "@/lib/contactSearch";
 import React, { useState, useEffect, useMemo, useRef } from "react";
 import { useSubscription } from "@/hooks/useSubscription";
 import {
@@ -849,10 +850,11 @@ const MyEventUsers: React.FC<MyEventUsersProps> = ({ setShowAddUser }) => {
 
   // -- Filtering Logic --
   const filteredVisitors = visitors.filter((v) => {
-    const matchSearch =
-      (v.name?.toLowerCase() || "").includes(searchQuery.toLowerCase()) ||
-      (v.email?.toLowerCase() || "").includes(searchQuery.toLowerCase()) ||
-      (v.whatsapp || "").includes(searchQuery);
+    const matchSearch = matchesContactQuery(
+      searchQuery,
+      [v.name, v.email],
+      [v.whatsapp],
+    );
     const matchEvent =
       eventFilter === "All" ||
       v.tickets.some((t) => t.eventId?.title === eventFilter);
@@ -860,9 +862,11 @@ const MyEventUsers: React.FC<MyEventUsersProps> = ({ setShowAddUser }) => {
   });
 
   const filteredExhibitors = exhibitors.filter((e) => {
-    const matchSearch =
-      (e.shopName?.toLowerCase() || "").includes(searchQuery.toLowerCase()) ||
-      (e.ownerName?.toLowerCase() || "").includes(searchQuery.toLowerCase());
+    const matchSearch = matchesContactQuery(
+      searchQuery,
+      [e.shopName, e.ownerName, e.email],
+      [e.phone, e.whatsapp],
+    );
     // Event filter for exhibitors checks if they have a request for that event
     const matchEvent =
       eventFilter === "All" ||
@@ -1093,7 +1097,7 @@ const MyEventUsers: React.FC<MyEventUsersProps> = ({ setShowAddUser }) => {
             <div className="relative w-full sm:w-64">
               <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
               <Input
-                placeholder={t("Search name, email...")}
+                placeholder={t("Search name, email, phone...")}
                 className="pl-8"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}

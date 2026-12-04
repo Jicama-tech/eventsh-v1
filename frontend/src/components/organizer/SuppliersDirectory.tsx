@@ -1,3 +1,4 @@
+import { matchesContactQuery } from "@/lib/contactSearch";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Card,
@@ -199,19 +200,13 @@ export default function SuppliersDirectory() {
   }, [load]);
 
   const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    if (!q) return suppliers;
+    if (!search.trim()) return suppliers;
     return suppliers.filter((s) =>
-      [
-        s.name,
-        s.companyName,
-        s.serviceCategory,
-        s.email,
-        s.businessEmail,
-        s.phone,
-      ]
-        .filter(Boolean)
-        .some((v) => String(v).toLowerCase().includes(q)),
+      matchesContactQuery(
+        search,
+        [s.name, s.companyName, s.serviceCategory, s.email, s.businessEmail],
+        [s.phone],
+      ),
     );
   }, [suppliers, search]);
 
@@ -425,7 +420,7 @@ export default function SuppliersDirectory() {
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder={t("Search suppliers\u2026")}
+            placeholder={t("Search name, email, phone\u2026")}
             className="pl-9"
           />
         </div>

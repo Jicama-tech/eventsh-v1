@@ -1,3 +1,4 @@
+import { matchesContactQuery } from "@/lib/contactSearch";
 import { useEffect, useMemo, useState } from "react";
 import {
   Card,
@@ -196,14 +197,12 @@ export function UsersPage() {
   const filtered = useMemo(() => {
     let list = data;
     if (search.trim()) {
-      const q = search.toLowerCase();
-      list = list.filter(
-        (u) =>
-          u.name?.toLowerCase().includes(q) ||
-          u.email?.toLowerCase().includes(q) ||
-          u.phone?.toLowerCase().includes(q) ||
-          u.whatsAppNumber?.toLowerCase().includes(q) ||
-          u.organizationName?.toLowerCase().includes(q),
+      list = list.filter((u) =>
+        matchesContactQuery(
+          search,
+          [u.name, u.email, u.organizationName],
+          [u.phone, u.whatsAppNumber],
+        ),
       );
     }
     if (roleFilter !== "all") {

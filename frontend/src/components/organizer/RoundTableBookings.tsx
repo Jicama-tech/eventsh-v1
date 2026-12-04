@@ -1,3 +1,4 @@
+import { matchesContactQuery } from "@/lib/contactSearch";
 import { AgentFilterNative } from "./AgentFilterSelect";
 import type { AgentOption } from "@/lib/participants";
 import {
@@ -235,14 +236,10 @@ const RoundTableBookings = ({
 
   const filteredBookings = bookings.filter((b) => {
     if (!matchesAgent(b, agentFilter)) return false;
-    const q = rtSearch.trim().toLowerCase();
-    if (q) {
-      const hay = [b.visitorName, b.visitorEmail, b.visitorPhone]
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
+    if (
+      !matchesContactQuery(rtSearch, [b.visitorName, b.visitorEmail], [b.visitorPhone])
+    )
+      return false;
     if (rtPaymentFilter !== "all" && b.paymentStatus !== rtPaymentFilter)
       return false;
     return true;

@@ -1,3 +1,4 @@
+import { matchesContactQuery } from "@/lib/contactSearch";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Card,
@@ -270,12 +271,14 @@ export default function SponsorsDirectory() {
   }, [load]);
 
   const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    if (!q) return sponsors;
+    if (!search.trim()) return sponsors;
     return sponsors.filter((s) =>
-      [s.companyName, s.contactName, s.email, s.businessEmail]
-        .filter(Boolean)
-        .some((v) => String(v).toLowerCase().includes(q)),
+      matchesContactQuery(
+        search,
+        [s.companyName, s.contactName, s.email, s.businessEmail],
+        // Stored with the dial code apart from the number - match either way.
+        [s.phone, `${s.countryCode || ""}${s.phone || ""}`],
+      ),
     );
   }, [sponsors, search]);
 
@@ -451,7 +454,7 @@ export default function SponsorsDirectory() {
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder={t("Search sponsors\u2026")}
+              placeholder={t("Search name, email, phone\u2026")}
               className="pl-9"
             />
           </div>

@@ -1,3 +1,4 @@
+import { matchesContactQuery } from "@/lib/contactSearch";
 import { AgentFilterNative } from "./AgentFilterSelect";
 import type { AgentOption } from "@/lib/participants";
 import {
@@ -351,14 +352,14 @@ const ScheduledSpaceRequests = ({
 
   const filtered = requests.filter((r) => {
     if (!matchesAgent(r, agentFilter)) return false;
-    const q = search.trim().toLowerCase();
-    if (q) {
-      const hay = [r.name, r.email, r.organization, r.purpose]
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
+    if (
+      !matchesContactQuery(
+        search,
+        [r.name, r.email, r.organization, r.purpose],
+        [r.phone, r.whatsappNumber],
+      )
+    )
+      return false;
     if (statusFilter !== "all" && r.status !== statusFilter) return false;
     return true;
   });
@@ -376,7 +377,7 @@ const ScheduledSpaceRequests = ({
           <div className="flex flex-wrap items-center gap-3 mb-4">
             <input
               type="text"
-              placeholder={t("Search name, email, organization\u2026")}
+              placeholder={t("Search name, email, phone, organization\u2026")}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="w-64 rounded-md border px-3 py-2 text-sm"
