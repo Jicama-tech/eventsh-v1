@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useLayoutEffect } from "react";
+import { blockDemoWrites, DEMO_WRITE_EVENT } from "@/lib/demoDashboard";
 import { useCountry } from "@/hooks/useCountry";
 import { useSubscription } from "@/hooks/useSubscription";
 import { Lock } from "lucide-react";
@@ -216,15 +217,12 @@ function RoundTableBookingsTab({ apiURL }: { apiURL: string }) {
           // In a demo session, show only events matching the demo kind so the
           // personal (wedding) and professional demo dashboards stay separate
           // even if some demos share a backing organizer.
-          if (decoded?.demo === true && decoded?.demoKind) {
+          if (decoded?.demo === true && decoded?.demoKind === "personal") {
             const isPersonalEvt = (e: any) =>
               e?.eventType === "personal" ||
               e?.category === "Marriage Function";
-            list = list.filter((e: any) =>
-              decoded.demoKind === "personal"
-                ? isPersonalEvt(e)
-                : !isPersonalEvt(e),
-            );
+            list = list.filter(isPersonalEvt);
+
           }
           setRtEvents(list);
         }
@@ -372,9 +370,7 @@ export function OrganizerDashboard({
       return false;
     }
   })();
-  // In a demo session ALL sidebar tabs are shown (so prospects see everything
-  // the platform offers) — but clicking any of them opens the register/contact
-  // prompt instead of navigating (handled by the demo click interceptor).
+  // In a demo session every sidebar tab opens; saving is what gets stopped.
   const isTabVisible = (_id: string) => true;
   const individualName: string = (() => {
     try {
@@ -403,6 +399,19 @@ export function OrganizerDashboard({
     const qs = params.toString();
     navigate(`/register${qs ? `?${qs}` : ""}`);
   };
+
+  // Demo: let everything be explored, but stop (and explain) any save. A
+  // layout effect so it is in place before child screens start fetching.
+  useLayoutEffect(() => {
+    if (!demoMode) return;
+    const restore = blockDemoWrites();
+    const prompt = () => setShowDemoPrompt(true);
+    window.addEventListener(DEMO_WRITE_EVENT, prompt);
+    return () => {
+      window.removeEventListener(DEMO_WRITE_EVENT, prompt);
+      restore();
+    };
+  }, [demoMode]);
 
   // UI State
   const [organizerId, setOrganizerId] = useState("");
@@ -1011,14 +1020,7 @@ export function OrganizerDashboard({
   const handleUpdateTicket = (ticketData: any) => {};
   const handleSaveSettings = (settingsData: any) => {};
 
-  // In a demo, only these tabs open their content; every other tab click
-  // surfaces the register/contact prompt instead of navigating.
-  const DEMO_VIEW_TABS = ["dashboard", "eventAttendees", "events"];
   const handleTabChange = (tab: string) => {
-    if (demoMode && !DEMO_VIEW_TABS.includes(tab)) {
-      setShowDemoPrompt(true);
-      return;
-    }
     setActiveTab(tab);
     setSidebarOpen(false);
   };
@@ -1345,21 +1347,6 @@ export function OrganizerDashboard({
                               : "justify-start"
                           } ${locked ? "opacity-60" : ""}`}
                           onClick={() => {
-                            // Demo: only the allowed tabs open; the rest (incl.
-                            // the storefront action) prompt to register/contact.
-                            // Individuals are exempt — their demo (the wedding)
-                            // is meant to stay browsable, and DEMO_VIEW_TABS
-                            // lists none of their tabs, so gating here would
-                            // put the register prompt behind every click.
-                            // Writes are still blocked by DemoReadonlyGuard.
-                            if (
-                              !isIndividual &&
-                              demoMode &&
-                              !DEMO_VIEW_TABS.includes(item.id)
-                            ) {
-                              setShowDemoPrompt(true);
-                              return;
-                            }
                             requestTabChange(item.id);
                           }}
                           disabled={item.id === "storefront" && loading}
@@ -1436,24 +1423,6 @@ export function OrganizerDashboard({
         {/* Main Content - Scrollable */}
         <main
           className="relative flex-1 overflow-hidden flex flex-col"
-          // Demo: in the organizer (professional) view the 4 allowed tabs render
-          // their content, but any control click opens the register/contact
-          // prompt. The Individual (wedding) view is left interactive so the
-          // chatbot can surface the demo wedding — writes are blocked server-side.
-          onClickCapture={
-            demoMode && !isIndividual
-              ? (e) => {
-                  const el = (e.target as HTMLElement)?.closest?.(
-                    'button, a, input, select, textarea, [role="button"], [contenteditable]',
-                  );
-                  if (el) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    setShowDemoPrompt(true);
-                  }
-                }
-              : undefined
-          }
         >
           {/* Every tab scrolls now. The assistant used to need an
               overflow-hidden full-height variant here because it was mounted

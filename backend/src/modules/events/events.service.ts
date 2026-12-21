@@ -284,6 +284,15 @@ export class EventsService {
         .catch(() => null);
     }
     if (!ev) {
+      // The full organizer dashboard when there is one to show, whichever
+      // demo event happens to be newest.
+      ev = await this.eventModel
+        .findOne({ isShowcase: true, showcaseKind: "professional" })
+        .select("organizer showcaseKind eventType category")
+        .sort({ createdAt: -1 })
+        .lean();
+    }
+    if (!ev) {
       ev = await this.eventModel
         .findOne({ isShowcase: true })
         .select("organizer showcaseKind eventType category")
