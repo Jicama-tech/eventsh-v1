@@ -99,13 +99,8 @@ export function Hero({ onShowLogin }: HeroSectionProps) {
               className="eh-btn eh-btn-g eh-btn-lg"
               onClick={() => startDemoDashboard()}
             >
-              Try the live demo
-            </button>
-            {/* #platform is no longer rendered — the demos are what "see how
-                it works" means on this page now. */}
-            <a href="#demos" className="eh-btn eh-btn-g eh-btn-lg">
               See it working
-            </a>
+            </button>
           </div>
           <p className="eh-hero-note">
             The demo is read-only and needs no sign-up. No card to get started.
