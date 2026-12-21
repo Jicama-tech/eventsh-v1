@@ -100,7 +100,7 @@ export function Screens() {
             <i style={{ background: "#ff8a3d" }} />
             <i style={{ background: "#c9ff3d" }} />
             <b>
-              eventsh.com /{" "}
+              eventsh.jicama.tech /{" "}
               {tab === "plan"
                 ? "floor-plan"
                 : tab === "door"

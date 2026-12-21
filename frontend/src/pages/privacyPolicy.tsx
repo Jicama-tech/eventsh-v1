@@ -54,7 +54,7 @@ export function PrivacyPolicyPage() {
               </CardTitle>
             </div>
             <p className="text-center text-xs text-slate-500 uppercase tracking-widest">
-              Last Updated: August 21, 2026
+              Last Updated: December 21, 2026
             </p>
           </CardHeader>
 
@@ -200,8 +200,55 @@ export function PrivacyPolicyPage() {
                 </p>
               </section>
 
+              <section>
+                <h3 className="text-white">8. Google User Data</h3>
+                <p>
+                  You can choose to sign in to EventSH with your Google account.
+                  When you do, we ask Google only for your basic profile and
+                  email address.
+                </p>
+                <ul className="list-disc pl-5 space-y-2">
+                  <li>
+                    <strong>What we access:</strong> your Google account ID,
+                    name, email address, profile picture and language setting.
+                    We do not access your Gmail messages, contacts, calendar or
+                    Drive files.
+                  </li>
+                  <li>
+                    <strong>How we use it:</strong> to sign you in, create and
+                    identify your EventSH account, fill in your profile, check
+                    that you are on an event's volunteer or member list, and
+                    send you messages about your account and bookings.
+                  </li>
+                  <li>
+                    <strong>How we store and protect it:</strong> it is kept in
+                    our database with your account, access to it is restricted,
+                    and it is sent over encrypted (HTTPS) connections. We do not
+                    store your Google password or Google access tokens.
+                  </li>
+                  <li>
+                    <strong>Sharing:</strong> we do not sell it or use it for
+                    advertising. The organizer of an event you book or join can
+                    see the contact details needed to run that event. It is also
+                    processed by the service providers that host our platform
+                    and database, and disclosed where the law requires it.
+                  </li>
+                  <li>
+                    <strong>Retention and deletion:</strong> we keep it while
+                    your account is active. Email hello@eventsh.com to ask us to
+                    delete it. You can also remove EventSH's access at any time
+                    at myaccount.google.com/permissions.
+                  </li>
+                </ul>
+                <p>
+                  EventSH's use of information received from Google APIs adheres
+                  to the Google API Services User Data Policy, including the
+                  Limited Use requirements.
+                </p>
+              </section>
+
               <section className="pt-8 border-t border-slate-800">
-                <h3 className="text-white">8. Contact Us</h3>
+                <h3 className="text-white">9. Contact Us</h3>
                 <p>
                   If you have any questions about this Privacy Policy, please
                   reach out to our team:

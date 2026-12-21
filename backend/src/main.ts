@@ -63,6 +63,7 @@ async function bootstrap() {
     }
 
     const domains = [
+      "https://eventsh.jicama.tech",
       "https://eventsh.com",
       "https://thefoxsg.com",
       "https://xcionasia.com",

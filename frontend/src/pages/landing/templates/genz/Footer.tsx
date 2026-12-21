@@ -128,7 +128,7 @@ export function Footer() {
             <h4>Contact</h4>
             <ul>
               <li>
-                <a href="https://eventsh.com">eventsh.com</a>
+                <a href="https://eventsh.jicama.tech">eventsh.jicama.tech</a>
               </li>
               <li>
                 <a href="mailto:hello@eventsh.com">hello@eventsh.com</a>

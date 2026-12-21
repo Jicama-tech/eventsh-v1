@@ -12,7 +12,7 @@
 // One spelling wins, and it is the one on the domain.
 
 export const BRAND = "Eventsh";
-export const SITE = "eventsh.com";
+export const SITE = "eventsh.jicama.tech";
 
 // Only #demos is on the page now. The problem / platform / compare / rollout
 // / faq sections still exist as components but are not rendered (see the

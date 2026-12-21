@@ -57,7 +57,9 @@ import { ComboxIntegrationModule } from "./modules/combox-integration/combox-int
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
-    ScheduleModule.forRoot(),
+    // STANDBY=true: a second copy running against the same database (a server
+    // move). It serves requests but runs no scheduled jobs.
+    ...(process.env.STANDBY === "true" ? [] : [ScheduleModule.forRoot()]),
     // @nestjs/throttler was installed but never wired up anywhere in the
     // app. Registered here (module-level only — NOT as a global APP_GUARD,
     // so existing browser traffic patterns on the shared SaaS are

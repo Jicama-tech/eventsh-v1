@@ -263,6 +263,8 @@ export class CampaignsService implements OnModuleInit, OnModuleDestroy {
    * so the organizer can resume. Never allowed to stop the app booting.
    */
   async onModuleInit() {
+    // A standby copy must not pause campaigns the live server is sending.
+    if (process.env.STANDBY === "true") return;
     try {
       const res = await this.model.updateMany(
         { status: { $in: ["queued", "sending"] } },

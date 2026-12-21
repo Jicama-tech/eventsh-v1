@@ -313,7 +313,7 @@ export function OrganizerStorefrontCustomizer({
   };
 
   const onShare = async () => {
-    const shareUrl = `https://eventsh.com/${slug}`;
+    const shareUrl = `https://eventsh.jicama.tech/${slug}`;
     if (navigator.share) {
       try {
         await navigator.share({
@@ -1057,7 +1057,7 @@ export function OrganizerStorefrontCustomizer({
                       <Label htmlFor="slug">{t("Organizer Store Link (slug)")}</Label>
                       <div className="flex items-center">
                         <span className="text-muted-foreground mr-1 text-sm">
-                          [www.eventsh.com/]
+                          [eventsh.jicama.tech/]
                         </span>
                         <Input
                           id="slug"
@@ -2577,7 +2577,7 @@ function EventfrontPreview({
         </div>
         <div className="flex-1 bg-background rounded-lg px-4 py-1.5 text-sm text-muted-foreground font-mono ml-3 border truncate">
           {storeUrl?.replace("?preview=true", "") ||
-            "https://eventsh.com/your-eventfront"}
+            "https://eventsh.jicama.tech/your-eventfront"}
         </div>
       </div>
 

@@ -122,7 +122,7 @@ export function EventQRCode({ event, apiURL, onClose }: EventQRCodeProps) {
   // An operator with their referral code on gets ?ref=CODE appended, so the
   // QR, copy, share, print and preview all credit bookings to them.
   const eventURL = withOperatorRef(
-    `https://eventsh.com/${slug}/events/${event.slug || event.id}`,
+    `https://eventsh.jicama.tech/${slug}/events/${event.slug || event.id}`,
     operatorRefCode,
   );
 
