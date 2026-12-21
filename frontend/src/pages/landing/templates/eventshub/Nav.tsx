@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
+import { startDemoDashboard } from "@/lib/demoDashboard";
+
 import { NavSectionProps } from "../types";
 import { sectionLinks } from "./data";
 
@@ -15,7 +17,14 @@ export function Nav({ isOpen, setIsOpen, onShowLogin }: NavSectionProps) {
 
         <div className="eh-nav-links">
           {sectionLinks.map((l) => (
-            <a key={l.href} href={l.href}>
+            <a
+              key={l.href}
+              href={l.href}
+              onClick={(e) => {
+                e.preventDefault();
+                startDemoDashboard();
+              }}
+            >
               {l.label}
             </a>
           ))}
@@ -53,7 +62,15 @@ export function Nav({ isOpen, setIsOpen, onShowLogin }: NavSectionProps) {
           >
             <div className="eh-wrap">
               {sectionLinks.map((l) => (
-                <a key={l.href} href={l.href} onClick={() => setIsOpen(false)}>
+                <a
+                  key={l.href}
+                  href={l.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    setIsOpen(false);
+                    startDemoDashboard();
+                  }}
+                >
                   {l.label}
                 </a>
               ))}
