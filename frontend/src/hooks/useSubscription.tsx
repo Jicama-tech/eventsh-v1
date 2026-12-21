@@ -101,11 +101,17 @@ export function SubscriptionProvider({ children }: { children: ReactNode }) {
       // gives full rights everywhere (e.g. building demo/showcase events).
       // Empty `modules` triggers the existing permissive fallback in
       // isModuleEnabled / isModuleSectionEnabled — everything reads as enabled.
-      if (roles.includes("admin") || isIndividualAccount(roles)) {
+      // Demo sessions too: the tour must not depend on the demo org's plan
+      // being paid up, and nothing can be saved anyway.
+      if (
+        decoded?.demo === true ||
+        roles.includes("admin") ||
+        isIndividualAccount(roles)
+      ) {
         setSubscription({
           subscribed: true,
           planId: null,
-          planName: "Individual (onboarding)",
+          planName: decoded?.demo ? "Demo" : "Individual (onboarding)",
           pricePaid: null,
           validityInDays: null,
           planStartDate: null,
