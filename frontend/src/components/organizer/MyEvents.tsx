@@ -276,6 +276,15 @@ const MyEvents: React.FC = () => {
 
   // Get organizer ID from token
   const token = useMemo(() => sessionStorage.getItem("token"), []);
+  // A demo session shows the event form even for past events; saving is
+  // blocked anyway.
+  const isDemoSession = useMemo(() => {
+    try {
+      return (jwtDecode(token || "") as any)?.demo === true;
+    } catch {
+      return false;
+    }
+  }, [token]);
 
   const fetchOrganizer = async () => {
     try {
@@ -1437,7 +1446,7 @@ const MyEvents: React.FC = () => {
                           of Edit (the original event is read-only once it has
                           ended; you can only spin up a new copy from it). */}
                       <div className="flex flex-wrap gap-2 w-full lg:w-auto">
-                        {isEventPast(event) ? (
+                        {isEventPast(event) && !isDemoSession ? (
                           <Button
                             variant="buttonOutline"
                             size="icon"
