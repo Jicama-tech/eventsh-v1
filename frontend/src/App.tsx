@@ -155,7 +155,7 @@ function AppContent() {
     let ogTitle = "EventSH - Online Platform for Events Management"; // default
 
     // Customize based on domain
-    if (domain.includes("eventsh.com")) {
+    if (domain.includes("eventsh.jicama.tech") || domain.includes("eventsh.com")) {
       ogTitle = "EventSH - Online Platform for Events Management";
     } else if (domain.includes("xcionasia.com")) {
       ogTitle = "XcionAsia - Events Management Company";

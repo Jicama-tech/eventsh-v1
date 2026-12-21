@@ -20036,7 +20036,7 @@ export function EventFront({ eventId, onBack }: EventDetailPageProps) {
         <p className="mt-1 text-xs text-gray-500">
           Powered by{" "}
           <a
-            href="https://eventsh.com"
+            href="https://eventsh.jicama.tech"
             target="_blank"
             rel="noopener noreferrer"
             className="font-semibold text-blue-600 hover:underline"

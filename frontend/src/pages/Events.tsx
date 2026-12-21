@@ -556,11 +556,11 @@ const Events = () => {
               <ul className="space-y-3 text-primary-foreground/80">
                 <li className="flex items-center gap-2">
                   <a
-                    href="https://eventsh.com"
+                    href="https://eventsh.jicama.tech"
                     className="flex items-center gap-1"
                   >
                     <Globe size={16} />
-                    <span>eventsh.com</span>
+                    <span>eventsh.jicama.tech</span>
                   </a>
                 </li>
 

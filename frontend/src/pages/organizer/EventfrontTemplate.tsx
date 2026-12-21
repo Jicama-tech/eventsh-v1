@@ -509,7 +509,7 @@ export function EventfrontTemplate({ onBack }: { onBack: () => void }) {
   }
 
   const onShare = async () => {
-    const shareUrl = `https://eventsh.com/organizers/${organizationName}`;
+    const shareUrl = `https://eventsh.jicama.tech/organizers/${organizationName}`;
     if (navigator.share) {
       try {
         await navigator.share({
@@ -2738,7 +2738,7 @@ export function EventfrontTemplate({ onBack }: { onBack: () => void }) {
                   &copy; 2025 {general.storeName}. All rights reserved. Powered
                   by{" "}
                   <span style={{ color: design.primaryColor }}>
-                    <a href="https://eventsh.com">EventSH</a>
+                    <a href="https://eventsh.jicama.tech">EventSH</a>
                   </span>
                 </p>
                 <a

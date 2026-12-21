@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
+import { startDemoDashboard } from "@/lib/demoDashboard";
+
 import { HeroSectionProps } from "../types";
 import { FLOOR, SELLABLE, usd } from "./data";
 
@@ -92,6 +94,13 @@ export function Hero({ onShowLogin }: HeroSectionProps) {
             >
               Get Started
             </button>
+            <button
+              type="button"
+              className="eh-btn eh-btn-g eh-btn-lg"
+              onClick={() => startDemoDashboard()}
+            >
+              Try the live demo
+            </button>
             {/* #platform is no longer rendered — the demos are what "see how
                 it works" means on this page now. */}
             <a href="#demos" className="eh-btn eh-btn-g eh-btn-lg">
@@ -99,7 +108,7 @@ export function Hero({ onShowLogin }: HeroSectionProps) {
             </a>
           </div>
           <p className="eh-hero-note">
-            No card. No setup call. Live in about an hour.
+            The demo is read-only and needs no sign-up. No card to get started.
           </p>
         </div>
 

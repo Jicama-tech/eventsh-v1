@@ -61,8 +61,8 @@ const Contact = () => {
     {
       icon: MapPin,
       title: "Visit Us",
-      value: "eventsh.com",
-      href: "https://eventsh.com",
+      value: "eventsh.jicama.tech",
+      href: "https://eventsh.jicama.tech",
       color: "text-purple-400",
     },
   ];

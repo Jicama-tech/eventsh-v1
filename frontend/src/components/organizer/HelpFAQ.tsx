@@ -47,7 +47,7 @@ const faqData: FAQSection[] = [
       },
       {
         q: "How do I set up my Eventfront (public storefront)?",
-        a: "Click 'Eventfront' in the sidebar. This opens the storefront customizer where you can set your organization's branding, colors, logo, and contact information. Your public page will be accessible at eventsh.com/your-organization-slug.",
+        a: "Click 'Eventfront' in the sidebar. This opens the storefront customizer where you can set your organization's branding, colors, logo, and contact information. Your public page will be accessible at eventsh.jicama.tech/your-organization-slug.",
       },
       {
         q: "How do I change my organization's country/currency?",
@@ -219,7 +219,7 @@ const faqData: FAQSection[] = [
     items: [
       {
         q: "What is Eventfront?",
-        a: "Eventfront is your public-facing page where visitors can discover your events, buy tickets, apply as speakers, and book stalls. It's accessible at eventsh.com/your-organization-slug.",
+        a: "Eventfront is your public-facing page where visitors can discover your events, buy tickets, apply as speakers, and book stalls. It's accessible at eventsh.jicama.tech/your-organization-slug.",
       },
       {
         q: "How do I customize my Eventfront?",

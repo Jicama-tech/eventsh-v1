@@ -730,7 +730,7 @@ export function OrganizerStorefront({
   };
 
   const onShare = async () => {
-    const shareUrl = `https://eventsh.com/${settings.slug}`;
+    const shareUrl = `https://eventsh.jicama.tech/${settings.slug}`;
     if (navigator.share) {
       try {
         await navigator.share({
@@ -3228,7 +3228,7 @@ export function OrganizerStorefront({
                   &copy; 2025 {general.storeName}. All rights reserved. Powered
                   by{" "}
                   <span style={{ color: design.primaryColor }}>
-                    <a href="https://eventsh.com">EventSH</a>
+                    <a href="https://eventsh.jicama.tech">EventSH</a>
                   </span>
                 </p>
                 <a
