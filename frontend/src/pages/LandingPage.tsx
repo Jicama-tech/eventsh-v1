@@ -75,7 +75,8 @@ const LandingPage = () => {
       <template.SeeItInAction
         showcaseEvents={showcaseEvents}
         onOpenDemo={(eventId) => navigate(`/demo/events/${eventId}`)}
-        onOpenDemoDashboard={(eventId) => startDemoDashboard(eventId)}
+        // No event id: one organization dashboard listing every demo event.
+        onOpenDemoDashboard={() => startDemoDashboard()}
       />
 
 

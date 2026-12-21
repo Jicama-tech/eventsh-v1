@@ -205,8 +205,8 @@ export function SeeItInAction({
               Poke at a <span className="eh-swoon eh-pinkt">real one</span>.
             </h2>
             <p className="eh-lede">
-              Live events running on Eventsh right now. Open one the way a
-              guest would.
+              Open the organizer dashboard behind these demo events. Look
+              around freely; nothing can be changed.
             </p>
           </div>
         </ScrollReveal>
@@ -350,11 +350,8 @@ function EventBox({
   const Preview = PREVIEW[kind];
   const hasImage = Boolean(event?.image) && !imageBroken;
   const isLive = Boolean(event);
-  const hasDashboard =
-    event?.showcaseMode === "dashboard" || event?.showcaseMode === "both";
-
   const open = () => {
-    if (event) onOpenDemo(event._id);
+    if (event) onOpenDemoDashboard(event._id);
     else startFree();
   };
 
@@ -366,7 +363,7 @@ function EventBox({
         onClick={open}
         aria-label={
           isLive
-            ? `Open the live demo for ${event?.title || copy.title}`
+            ? `Open the demo dashboard for ${event?.title || copy.title}`
             : `Start an event like ${copy.title}`
         }
       >
@@ -394,15 +391,15 @@ function EventBox({
           className={`eh-go ${copy.tone}`}
           onClick={open}
         >
-          {isLive ? "Open this event →" : "Make one like this →"}
+          {isLive ? "Open the dashboard →" : "Make one like this →"}
         </button>
-        {isLive && hasDashboard && (
+        {event && (
           <button
             type="button"
             className="eh-second"
-            onClick={() => event && onOpenDemoDashboard(event._id)}
+            onClick={() => onOpenDemo(event._id)}
           >
-            or see the organizer's side →
+            or see it as a guest →
           </button>
         )}
       </div>
