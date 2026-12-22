@@ -1853,7 +1853,7 @@ export function OrganizerSettings({ onSave }: ShopkeeperSettingsProps) {
       </div>
 
       <Tabs defaultValue="profile" className="space-y-6">
-        <TabsList className="grid w-full grid-cols-6">
+        <TabsList className="flex h-auto w-full justify-start gap-1 overflow-x-auto sm:grid sm:grid-cols-6 [&>*]:shrink-0">
           <TabsTrigger value="profile" className="flex items-center gap-2">
             <Store className="w-4 h-4" />
             Profile

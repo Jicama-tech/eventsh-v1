@@ -121,7 +121,7 @@ export function TestimonialsCarousel({
           </p>
           <h2 className="lt-h2 text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight">
             Real words from the people who run, exhibit, and attend events on
-            Eventsh.
+            EventSH.
           </h2>
           {stats && stats.count > 0 && (
             <div className="lt-stats mt-6 inline-flex items-center gap-2 text-sm text-slate-400">

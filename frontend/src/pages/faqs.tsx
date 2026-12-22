@@ -11,14 +11,14 @@ import {
 const FAQ = () => {
   const generalFaqs = [
     {
-      question: "What is Eventsh?",
+      question: "What is EventSH?",
       answer:
-        "Eventsh is a platform for event management. It helps businesses create, manage, and sell tickets to events.",
+        "EventSH is a platform for event management. It helps businesses create, manage, and sell tickets to events.",
     },
     {
       question: "Is there a free trial?",
       answer:
-        "We offer a generous free plan for Event Management. You can start using Eventsh immediately without any credit card required.",
+        "We offer a generous free plan for Event Management. You can start using EventSH immediately without any credit card required.",
     },
     {
       question: "What payment methods do you accept?",
@@ -62,7 +62,7 @@ const FAQ = () => {
               Frequently Asked Questions
             </h1>
             <p className="text-xl text-primary-foreground/80">
-              Find answers to common questions about Eventsh
+              Find answers to common questions about EventSH
             </p>
           </div>
         </div>
