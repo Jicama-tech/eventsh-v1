@@ -14,7 +14,7 @@ export function CTA({ onShowLogin, onContactUs }: CTASectionProps) {
               Your next event deserves <em>one link</em>.
             </h2>
             <p className="sg-lede">
-              Set it up in an afternoon, put it on your own domain, and take
+              Set it up quickly, put it on your own domain, and take
               the first booking tonight.
             </p>
             <div className="sg-cta-row">

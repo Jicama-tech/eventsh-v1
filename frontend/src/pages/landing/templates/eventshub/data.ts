@@ -22,7 +22,7 @@ export const sectionLinks = [{ href: "#demos", label: "See it working" }];
 
 export const STATS = [
   { n: "1", t: "link that sells, registers, takes payment and checks in" },
-  { n: "11", t: "event formats configured out of the box" },
+  { n: "2", t: "kinds of event, professional and personal, on one system" },
   { n: "5", t: "audiences, each with their own form" },
   { n: "1", t: "dashboard for every booking, guest and payout" },
 ];
@@ -61,7 +61,7 @@ export const AFTER = [
   "The map is the page people buy from",
   "Costs post the moment a PO is raised",
   "Scan a QR, they're in",
-  "Books close the next morning",
+  "Income and costs are already in one ledger",
 ];
 
 export interface Value {
@@ -73,20 +73,20 @@ export interface Value {
 export const VALUES: Value[] = [
   {
     t: "One platform. Every kind of event.",
-    d: "Professional or personal — the same system runs a 3,000-person expo and a 300-guest wedding.",
+    d: "Professional or personal — the same system runs a trade-show floor and a family wedding.",
     lead: true,
   },
   {
     t: "Your domain. Not ours.",
-    d: "events.yourbrand.com, fully branded, with no EventSH badge anywhere on the page.",
+    d: "events.yourbrand.com, with your own colours, logo and words on every event page.",
   },
   {
     t: "Every event gets its own link.",
     d: "One URL that sells, registers, takes payment and checks people in. Share it and stop explaining.",
   },
   {
-    t: "Eleven formats, zero rebuilds.",
-    d: "Expo, conference, workshop, wedding, award night, job fair, reunion — pick one and it is already configured.",
+    t: "Any format, zero rebuilds.",
+    d: "Expo, conference, workshop, wedding, reunion — switch on the sections you need, such as tickets, stalls, speakers or seating, and you are set.",
   },
   {
     t: "Everyone registers. On their own terms.",
@@ -94,7 +94,7 @@ export const VALUES: Value[] = [
   },
   {
     t: "Money in, before they arrive.",
-    d: "Dynamic QR, bank transfer, cards and local wallets, in whatever currency you sell in.",
+    d: "Dynamic QR, bank transfer and cards through Razorpay, matched to the booking that created them.",
   },
   {
     t: "Your form. Your rules. Your flow.",
@@ -114,11 +114,11 @@ export const VALUES: Value[] = [
   },
   {
     t: "Suppliers in the same system.",
-    d: "Caterers, fabricators, decorators and AV — quotes, purchase orders and payment status, not a WhatsApp thread.",
+    d: "Caterers, fabricators, decorators and AV — quotes, expenses and payment status, not a WhatsApp thread.",
   },
   {
     t: "Know your profit before the last guest leaves.",
-    d: "Income, expenses and tax-ready invoices in one ledger, live as the event runs.",
+    d: "Income and expenses in one ledger, live as the event runs.",
   },
 ];
 
@@ -133,7 +133,7 @@ export const PAY_METHODS = [
   "Dynamic QR",
   "Bank transfer",
   "Cards",
-  "Local wallets",
+  "Razorpay",
 ];
 
 export const PRO_FORMATS = [
@@ -158,26 +158,26 @@ export const PERSONAL_FORMATS = [
 ];
 
 export const STEPS = [
-  { h: "Pick a format", p: "Eleven ready to go — expo to wedding", t: "2 min" },
+  { h: "Choose your sections", p: "Tickets, stalls, speakers, seating — switch on what you need", t: "Start" },
   {
     h: "Point your domain",
-    p: "events.yourbrand.com, no our-name badge",
-    t: "10 min",
+    p: "events.yourbrand.com, with your own look",
+    t: "Brand",
   },
   {
     h: "Draw and price the floor",
     p: "Drag a layout, set the tiers",
-    t: "25 min",
+    t: "Layout",
   },
   {
     h: "Open registration",
     p: "Five forms, free or paid, your fields",
-    t: "15 min",
+    t: "Forms",
   },
   {
     h: "Share the link",
     p: "It sells, registers, charges and checks in",
-    t: "now",
+    t: "Go",
   },
 ];
 
@@ -185,14 +185,14 @@ export type CmpValue = "yes" | "no" | "part";
 
 export const CMP: [string, CmpValue][] = [
   ["Sell tickets and passes", "yes"],
-  ["Your own domain, unbranded", "no"],
+  ["Your own domain", "no"],
   ["A permanent link per event", "part"],
   ["Venue layout designer", "no"],
   ["Clickable floor plan with prices", "no"],
   ["Stall add-ons priced into checkout", "no"],
   ["A separate form per audience", "no"],
   ["Custom fields, approvals and caps", "part"],
-  ["Supplier quotes and purchase orders", "no"],
+  ["Supplier quotes and expenses", "no"],
   ["Event timeline with owners", "no"],
   ["Income, expense and invoicing", "no"],
   ["Live net position", "no"],
@@ -208,7 +208,7 @@ export const CMP_TXT: Record<CmpValue, string> = {
 export const FAQS = [
   {
     q: "Can I use my own domain?",
-    a: "Yes. Point your domain at EventSH and every event page runs on it — events.yourbrand.com/summit-2027. Your colours, your logo, your copy. Our name appears nowhere on the page.",
+    a: "Yes. On plans that include it, point your domain at EventSH and event pages run on it — events.yourbrand.com. Your colours, your logo, your copy.",
   },
   {
     q: "Do vendors, visitors and delegates need an account?",
@@ -216,7 +216,7 @@ export const FAQS = [
   },
   {
     q: "How do people pay?",
-    a: "Dynamic QR, bank transfer, cards and local wallets, in the currencies you sell in. Every payment reconciles to the booking that created it and posts straight to your event ledger.",
+    a: "Dynamic QR, bank transfer and cards through Razorpay. Every payment is matched to the booking that created it.",
   },
   {
     q: "Can I change the registration flow?",
@@ -224,7 +224,7 @@ export const FAQS = [
   },
   {
     q: "Does it really handle income and expenses?",
-    a: "Yes. Stall revenue, pass sales and sponsorships sit against venue, catering, fabrication and AV costs in one sheet, with tax-ready invoices raised automatically and reversed on cancellation.",
+    a: "Yes. Stall revenue, pass sales and sponsorships sit against venue, catering, fabrication and AV costs in one sheet, and sponsors receive an invoice by email once their payment is verified.",
   },
   {
     q: "Does it work for weddings as well as expos?",
