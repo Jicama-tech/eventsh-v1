@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { CalendarCheck, Menu, Moon, Sun, X } from "lucide-react";
+import { Menu, Moon, Sun, Ticket, X } from "lucide-react";
 
 import { startDemoDashboard } from "@/lib/demoDashboard";
 
@@ -18,11 +18,12 @@ export function Brand() {
             width: 32,
             height: 32,
             borderRadius: 10,
-            background: "var(--accent)",
-            color: "var(--accent-ink)",
+            background: "linear-gradient(145deg, var(--accent), #5a3bff)",
+            color: "#fff",
+            transform: "rotate(-12deg)",
           }}
         >
-          <CalendarCheck size={18} />
+          <Ticket size={18} />
         </i>
         Eventsh
       </span>
