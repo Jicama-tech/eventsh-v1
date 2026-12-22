@@ -240,7 +240,7 @@ function Slides() {
               <i />
               <div className="face">
                 <small>13 SLIDES · 11 LANGUAGES</small>
-                <h4>Eventsh</h4>
+                <h4>EventSH</h4>
                 <p>Your whole event, on one link</p>
               </div>
             </div>

@@ -301,7 +301,7 @@ function Cover({ t, next }: { t: T; next: () => void }) {
   return (
     <div className="sd-cover">
       <div>
-        <h1>Eventsh</h1>
+        <h1>EventSH</h1>
         <p className="sub">{t("c.sub")}</p>
         <p className="tag">{t("c.tag")}</p>
         <button type="button" className="sd-start" onClick={next}>
@@ -408,7 +408,7 @@ export default function Slides() {
     return () => document.removeEventListener("fullscreenchange", f);
   }, []);
   useEffect(() => {
-    document.title = `${t("ui.title")} · Eventsh`;
+    document.title = `${t("ui.title")} · EventSH`;
   }, [t]);
 
   const pick = (l: string) => {

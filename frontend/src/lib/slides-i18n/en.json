@@ -1,5 +1,5 @@
 {
-  "ui.title": "Eventsh presentation",
+  "ui.title": "EventSH presentation",
   "ui.prev": "Previous",
   "ui.next": "Next",
   "ui.language": "Language",
@@ -187,7 +187,7 @@
   "s12.col1": "Looks like you",
   "s12.col2": "Safe and steady",
   "s12.a.h": "Your own domain",
-  "s12.a.t": "events.yourbrand.com, with no Eventsh badge.",
+  "s12.a.t": "events.yourbrand.com, with no EventSH badge.",
   "s12.b.h": "Your colours and logo",
   "s12.b.t": "Event pages carry your look and your words.",
   "s12.c.h": "Your sender address",
