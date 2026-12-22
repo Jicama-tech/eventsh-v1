@@ -1,14 +1,29 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, RotateCcw } from "lucide-react";
 
 import { startDemoDashboard } from "@/lib/demoDashboard";
 
 import { FLOOR, SELLABLE, usd } from "../eventshub/data";
 import { Reveal } from "./Reveal";
+import { reducedMotion, useInView, useTakeover } from "./useAutoplay";
 
 const SOLD = new Set(["A-02", "A-05", "B-02", "C-01", "C-04"]);
 const POWER = 200;
 const WIFI = 100;
+
+// What the autoplay does, one step at a time: pick stalls, add extras, pay.
+type Step =
+  | { t: "pick"; id: string }
+  | { t: "power" | "wifi" | "pay" | "reset" };
+const SCRIPT: [Step, number][] = [
+  [{ t: "pick", id: "A-01" }, 1100],
+  [{ t: "pick", id: "A-03" }, 1000],
+  [{ t: "pick", id: "B-03" }, 1100],
+  [{ t: "power" }, 1100],
+  [{ t: "wifi" }, 1100],
+  [{ t: "pay" }, 1400],
+  [{ t: "reset" }, 3400],
+];
 
 /** A floor plan you can actually book from, the way an exhibitor does. */
 export function FloorPlay() {
@@ -16,6 +31,32 @@ export function FloorPlay() {
   const [power, setPower] = useState(false);
   const [wifi, setWifi] = useState(false);
   const [done, setDone] = useState(false);
+  const [ref, seen] = useInView<HTMLDivElement>();
+  const [paused, touch] = useTakeover();
+  const [step, setStep] = useState(0);
+  const auto = seen && !paused && !reducedMotion();
+
+  // The page plays itself until the visitor takes over, then resumes.
+  useEffect(() => {
+    if (!auto) return;
+    const [s, wait] = SCRIPT[step % SCRIPT.length];
+    const id = window.setTimeout(() => {
+      if (s.t === "pick") {
+        setDone(false);
+        setPicked((p) => (p.includes(s.id) ? p : [...p, s.id]));
+      } else if (s.t === "power") setPower(true);
+      else if (s.t === "wifi") setWifi(true);
+      else if (s.t === "pay") setDone(true);
+      else {
+        setPicked([]);
+        setPower(false);
+        setWifi(false);
+        setDone(false);
+      }
+      setStep((n) => n + 1);
+    }, wait);
+    return () => window.clearTimeout(id);
+  }, [auto, step]);
 
   const cells = SELLABLE.filter((c) => picked.includes(c.id));
   const total =
@@ -24,11 +65,14 @@ export function FloorPlay() {
   const free = SELLABLE.length - SOLD.size - picked.length;
 
   const toggle = (id: string) => {
+    touch();
     if (SOLD.has(id)) return;
     setDone(false);
     setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
   };
   const reset = () => {
+    touch();
+    setStep(0);
     setPicked([]);
     setPower(false);
     setWifi(false);
@@ -52,7 +96,7 @@ export function FloorPlay() {
         </Reveal>
 
         <Reveal delay={80}>
-          <div className="sg-play">
+          <div className="sg-play" ref={ref} onPointerDown={touch}>
             <div className="sg-play-card">
               <div className="sg-bar">
                 <span className="dots">
@@ -150,11 +194,11 @@ export function FloorPlay() {
                   </ul>
                   <div className="sg-add">
                     <label>
-                      <input type="checkbox" checked={power} onChange={(e) => setPower(e.target.checked)} />
+                      <input type="checkbox" checked={power} onChange={(e) => { touch(); setPower(e.target.checked); }} />
                       Power point · +{usd(POWER)} each
                     </label>
                     <label>
-                      <input type="checkbox" checked={wifi} onChange={(e) => setWifi(e.target.checked)} />
+                      <input type="checkbox" checked={wifi} onChange={(e) => { touch(); setWifi(e.target.checked); }} />
                       Wi-Fi · +{usd(WIFI)} each
                     </label>
                   </div>
@@ -167,7 +211,7 @@ export function FloorPlay() {
                     className="sg-btn p"
                     disabled={cells.length === 0}
                     style={cells.length === 0 ? { opacity: 0.5, cursor: "not-allowed" } : undefined}
-                    onClick={() => setDone(true)}
+                    onClick={() => { touch(); setDone(true); }}
                   >
                     Pay with QR
                   </button>
