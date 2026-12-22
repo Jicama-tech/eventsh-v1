@@ -3,6 +3,7 @@ import { defaultTemplate } from "./default";
 import { eventshubTemplate } from "./eventshub";
 import { genzTemplate } from "./genz";
 import { simpleTemplate } from "./simple";
+import { stageTemplate } from "./stage";
 
 // Registry of swappable landing-page templates. A white-label deployment
 // adds its own directory here (e.g. templates/acme/index.ts, same
@@ -12,18 +13,20 @@ import { simpleTemplate } from "./simple";
 const TEMPLATES: Record<string, LandingTemplate> = {
   simple: simpleTemplate,
   eventshub: eventshubTemplate,
+  stage: stageTemplate,
   genz: genzTemplate,
   default: defaultTemplate,
 };
 
-// eventsh.com runs the eventshub template — the marketing campaign's page,
-// painted in the genz palette. The two earlier designs are still here:
+// eventsh runs the stage template, which follows the Gurukulam homepage.
+// Earlier designs are still here: VITE_LANDING_TEMPLATE=eventshub for the
+// campaign page painted in the genz palette,
 // build with VITE_LANDING_TEMPLATE=genz for the previous homepage, or
 // =default for the one before that.
-const FALLBACK = eventshubTemplate;
+const FALLBACK = stageTemplate;
 
 export function getLandingTemplate(): LandingTemplate {
-  const key = (import.meta.env.VITE_LANDING_TEMPLATE as string) || "eventshub";
+  const key = (import.meta.env.VITE_LANDING_TEMPLATE as string) || "stage";
   return TEMPLATES[key] || FALLBACK;
 }
 
