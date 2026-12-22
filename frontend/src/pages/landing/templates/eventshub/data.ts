@@ -212,7 +212,7 @@ export const FAQS = [
   },
   {
     q: "Do vendors, visitors and delegates need an account?",
-    a: "No. Each role gets its own registration link and its own form. Exhibitors book stalls, delegates buy passes, visitors register free, speakers apply — none of them create an EventSH login.",
+    a: "Mostly no. Each role gets its own registration link and its own form: delegates buy passes, visitors register and speakers apply from the link. Exhibitors renting a stall continue with a quick Google sign-in, and nobody has to install anything.",
   },
   {
     q: "How do people pay?",
@@ -232,7 +232,7 @@ export const FAQS = [
   },
   {
     q: "What does it cost?",
-    a: "There is a free tier to get your first events live, and paid plans priced per organiser in your currency. Paid registrations carry a platform fee on the transaction; free registrations are always free.",
+    a: "There is a free tier to get your first events live, plus paid plans that switch on more features. Platform fees are charged per booking, and your own dashboard shows what you owe.",
   },
 ];
 
