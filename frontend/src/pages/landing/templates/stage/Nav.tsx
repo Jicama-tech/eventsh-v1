@@ -8,8 +8,11 @@ import { useTheme } from "./theme";
 
 export function Brand() {
   return (
-    <Link to="/" className="sg-brand" aria-label="Eventsh home">
-      <img src="/EventshLogo.png" alt="Eventsh" />
+    <Link to="/" className="sg-brand" aria-label="EventSH home">
+      <span className="sg-mark" aria-hidden="true">
+        <img src="/EventshLogo.png" alt="" />
+      </span>
+      <b>EventSH</b>
     </Link>
   );
 }

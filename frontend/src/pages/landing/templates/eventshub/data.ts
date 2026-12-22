@@ -6,12 +6,12 @@
 // a capability comparison, a five-step rollout and an FAQ. The paint is the
 // genz palette — see hub.css.
 //
-// The brand stays "Eventsh", not the campaign's "EventsHub": the logo, the
-// domain and every other page in this app say Eventsh, and the campaign's
+// The brand stays "EventSH", not the campaign's "EventsHub": the logo, the
+// domain and every other page in this app say EventSH, and the campaign's
 // own handoff note calls that mismatch the most damaging thing on the page.
 // One spelling wins, and it is the one on the domain.
 
-export const BRAND = "Eventsh";
+export const BRAND = "EventSH";
 export const SITE = "eventsh.jicama.tech";
 
 // Only #demos is on the page now. The problem / platform / compare / rollout
@@ -78,7 +78,7 @@ export const VALUES: Value[] = [
   },
   {
     t: "Your domain. Not ours.",
-    d: "events.yourbrand.com, fully branded, with no Eventsh badge anywhere on the page.",
+    d: "events.yourbrand.com, fully branded, with no EventSH badge anywhere on the page.",
   },
   {
     t: "Every event gets its own link.",
@@ -208,11 +208,11 @@ export const CMP_TXT: Record<CmpValue, string> = {
 export const FAQS = [
   {
     q: "Can I use my own domain?",
-    a: "Yes. Point your domain at Eventsh and every event page runs on it — events.yourbrand.com/summit-2027. Your colours, your logo, your copy. Our name appears nowhere on the page.",
+    a: "Yes. Point your domain at EventSH and every event page runs on it — events.yourbrand.com/summit-2027. Your colours, your logo, your copy. Our name appears nowhere on the page.",
   },
   {
     q: "Do vendors, visitors and delegates need an account?",
-    a: "No. Each role gets its own registration link and its own form. Exhibitors book stalls, delegates buy passes, visitors register free, speakers apply — none of them create an Eventsh login.",
+    a: "No. Each role gets its own registration link and its own form. Exhibitors book stalls, delegates buy passes, visitors register free, speakers apply — none of them create an EventSH login.",
   },
   {
     q: "How do people pay?",
