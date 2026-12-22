@@ -29,6 +29,7 @@ const SponsorApplicationForm = lazy(
 const Events = lazy(() => import("./pages/Events"));
 const Pricing = lazy(() => import("./pages/pricing"));
 const Blog = lazy(() => import("./pages/Blog"));
+const Slides = lazy(() => import("./pages/Slides"));
 const FAQ = lazy(() => import("./pages/faqs"));
 const ContactUsPage = lazy(() => import("./pages/contactUs"));
 const TablePaymentPage = lazy(() => import("./components/user/tablePaymentPage"));
@@ -294,6 +295,7 @@ function AppContent() {
           <Route path="/organizer/login" element={<OrganizerEShopLogin />} />
           <Route path="/register" element={<OrganizerRegister />} />
           <Route path="/contact" element={<ContactUsPage />} />
+          <Route path="/slides" element={<Slides />} />
           <Route path="/terms" element={<TermsAndConditionsPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/admin-login" element={<AdminLogs />} />
