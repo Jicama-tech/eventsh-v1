@@ -24,7 +24,7 @@ export const STATS = [
   { n: "1", t: "link that sells, registers, takes payment and checks in" },
   { n: "11", t: "event formats configured out of the box" },
   { n: "5", t: "audiences, each with their own form" },
-  { n: "0", t: "add-ons to buy separately" },
+  { n: "1", t: "dashboard for every booking, guest and payout" },
 ];
 
 export interface Pain {
