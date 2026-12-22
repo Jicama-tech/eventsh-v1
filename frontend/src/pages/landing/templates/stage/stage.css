@@ -448,3 +448,11 @@ button.sg-cell:hover { border-color: var(--accent); transform: translateY(-2px);
 .sg-bars i { transition-duration: .12s; }
 .sg-slider input { transition: none; }
 @media (prefers-reduced-motion: reduce) { .sg-cell.pick { animation: none; } }
+
+/* Touch: bigger slider handles and tap targets. */
+@media (pointer: coarse) {
+  .sg-slider input[type="range"]::-webkit-slider-thumb { width: 26px; height: 26px; }
+  .sg-slider input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; }
+  .sg-slider input[type="range"] { height: 30px; }
+  .sg-kinds button, .sg-add label { min-height: 40px; }
+}
