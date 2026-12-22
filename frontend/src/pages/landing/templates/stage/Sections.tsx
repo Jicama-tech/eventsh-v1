@@ -6,7 +6,10 @@ import { startDemoDashboard } from "@/lib/demoDashboard";
 import { LANGUAGES } from "@/lib/slidesLanguages";
 
 import { FAQS, STATS, STEPS, VALUES } from "../eventshub/data";
+import { FloorPlay } from "./FloorPlay";
+import { ProfitMeter } from "./ProfitMeter";
 import { Reveal } from "./Reveal";
+import { Ticker } from "./Ticker";
 
 function Head({
   eyebrow,
@@ -90,6 +93,7 @@ export function Replaces() {
   const a = AUDIENCES[i];
   return (
     <>
+      <Ticker />
       <div className="sg-stats">
         <div className="sg-wrap">
           <ul>
@@ -184,7 +188,7 @@ function Marquee({ words, reverse }: { words: string[]; reverse?: boolean }) {
 
 export function Modules() {
   return (
-    <section className="sg-sec band" id="features">
+    <section className="sg-sec" id="features">
       <div className="sg-wrap">
         <Reveal>
           <div style={{ marginBottom: "3.5rem" }}>
@@ -221,7 +225,17 @@ export function Modules() {
 
 export function Screens() {
   return (
-    <section className="sg-sec" id="slides">
+    <>
+      <FloorPlay />
+      <ProfitMeter />
+      <Slides />
+    </>
+  );
+}
+
+function Slides() {
+  return (
+    <section className="sg-sec band" id="slides">
       <div className="sg-wrap">
         <Reveal>
           <div className="sg-promo">

@@ -3,9 +3,9 @@ import { useEffect } from "react";
 import css from "./stage.css?raw";
 import { applyTheme, getTheme } from "./theme";
 
-// Serif display (with italics), a rounded sans for body, a mono for eyebrows.
+// Sora for the big geometric headlines, Inter for body, a mono for labels.
 const FONTS_HREF =
-  "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Plus+Jakarta+Sans:wght@300..800&family=JetBrains+Mono:wght@400;500&display=swap";
+  "https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap";
 
 /**
  * Route-scoped stylesheet and webfonts for the stage template and the slides

@@ -333,7 +333,7 @@ function Closing({ t }: { t: T }) {
       <p style={{ marginTop: "1.5rem", fontSize: "1.1rem" }}>{t("s13.guide")}</p>
       <p style={{ marginTop: "1rem", fontSize: "1.4rem" }}>
         {t("s13.try")}{" "}
-        <Link to="/" style={{ fontWeight: 700, color: "#ff8a3d" }}>eventsh.jicama.tech</Link>
+        <Link to="/" style={{ fontWeight: 700, color: "#ffb830" }}>eventsh.jicama.tech</Link>
       </p>
     </>
   );
