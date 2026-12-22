@@ -391,7 +391,7 @@ const WorkshopRequestPaymentPage = () => {
                     <CardContent className="text-center space-y-4">
                       {!showQR ? (
                         <Button
-                          className="w-full py-6 text-lg font-bold bg-blue-600 hover:bg-blue-700 rounded-xl"
+                          className="w-full h-auto whitespace-normal py-4 sm:py-6 text-base sm:text-lg font-bold bg-blue-600 hover:bg-blue-700 rounded-xl"
                           onClick={() => setShowQR(true)}
                         >
                           Generate Payment QR for {formatPrice(fee)}
@@ -598,7 +598,7 @@ const WorkshopRequestPaymentPage = () => {
                         Failed to load payment details
                       </p>
                       <Button
-                        className="w-full h-12 text-base font-semibold"
+                        className="w-full h-auto min-h-12 whitespace-normal py-2 text-base font-semibold"
                         style={{ backgroundColor: "#6366f1" }}
                         disabled={isProcessing}
                         onClick={handleConfirmPayment}

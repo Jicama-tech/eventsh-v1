@@ -414,7 +414,7 @@ const SpeakerPaymentPage = () => {
                 <CardContent className="space-y-4">
                   {!showQR ? (
                     <Button
-                      className="w-full py-6 text-lg font-bold"
+                      className="w-full h-auto whitespace-normal py-4 sm:py-6 text-base sm:text-lg font-bold"
                       style={{ backgroundColor: "#6366f1" }}
                       onClick={() => setShowQR(true)}
                     >
