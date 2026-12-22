@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Menu, Moon, Sun, Ticket, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 
 import { startDemoDashboard } from "@/lib/demoDashboard";
 
@@ -9,24 +9,7 @@ import { useTheme } from "./theme";
 export function Brand() {
   return (
     <Link to="/" className="sg-brand" aria-label="Eventsh home">
-      <span style={{ display: "inline-flex", alignItems: "center", gap: ".55rem" }}>
-        <i
-          aria-hidden="true"
-          style={{
-            display: "grid",
-            placeItems: "center",
-            width: 32,
-            height: 32,
-            borderRadius: 10,
-            background: "linear-gradient(145deg, var(--accent), #5a3bff)",
-            color: "#fff",
-            transform: "rotate(-12deg)",
-          }}
-        >
-          <Ticket size={18} />
-        </i>
-        Eventsh
-      </span>
+      <img src="/EventshLogo.png" alt="Eventsh" />
     </Link>
   );
 }
