@@ -116,18 +116,18 @@ function Card({
   kind,
   event,
   onOpenDemo,
-  onOpenDemoDashboard,
 }: {
   kind: Kind;
   event?: ShowcaseEvent;
   onOpenDemo: (id: string) => void;
-  onOpenDemoDashboard: (id: string) => void;
 }) {
   const [broken, setBroken] = useState(false);
   const copy = COPY[kind];
   const Preview = PREVIEW[kind];
   const live = Boolean(event);
-  const open = () => (event ? onOpenDemoDashboard(event._id) : startFree());
+  // The dashboard has its own "See it working" button; a card shows the
+  // public event page the way a guest sees it.
+  const open = () => (event ? onOpenDemo(event._id) : startFree());
 
   return (
     <div className="sg-demo">
@@ -137,7 +137,7 @@ function Card({
         onClick={open}
         aria-label={
           live
-            ? `Open the demo dashboard for ${event?.title || copy.title}`
+            ? `See ${event?.title || copy.title} as a guest`
             : `Start an event like ${copy.title}`
         }
       >
@@ -158,18 +158,9 @@ function Card({
         <h3>{event?.title || copy.title}</h3>
         <p>{event?.showcaseBlurb || copy.blurb}</p>
         <button type="button" className="sg-go" onClick={open}>
-          {live ? "Open the dashboard" : "Make one like this"}{" "}
+          {live ? "See it as a guest" : "Make one like this"}{" "}
           <ArrowRight size={15} />
         </button>
-        {event && (
-          <button
-            type="button"
-            className="sg-second"
-            onClick={() => onOpenDemo(event._id)}
-          >
-            or see it as a guest →
-          </button>
-        )}
       </div>
     </div>
   );
@@ -178,7 +169,6 @@ function Card({
 export function SeeItInAction({
   showcaseEvents,
   onOpenDemo,
-  onOpenDemoDashboard,
 }: SeeItInActionSectionProps) {
   const personal = showcaseEvents.find((e) => e.showcaseKind === "personal");
   const pros = showcaseEvents.filter((e) => e.showcaseKind !== "personal");
@@ -208,8 +198,8 @@ export function SeeItInAction({
               Poke at a <em>real one</em>.
             </h2>
             <p className="sg-lede">
-              Open the organizer dashboard behind these demo events. Look
-              around freely; nothing can be changed.
+              Open a demo event the way a guest sees it. Want the organizer
+              side? Hit "See it working" at the top.
             </p>
           </div>
         </Reveal>
@@ -221,7 +211,6 @@ export function SeeItInAction({
                 kind={c.kind}
                 event={c.event}
                 onOpenDemo={onOpenDemo}
-                onOpenDemoDashboard={onOpenDemoDashboard}
               />
             ))}
           </div>
