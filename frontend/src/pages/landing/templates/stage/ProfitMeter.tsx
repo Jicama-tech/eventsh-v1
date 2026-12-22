@@ -126,7 +126,7 @@ export function ProfitMeter() {
               <Slider label="Stalls sold" value={stalls} set={setStalls} min={0} max={60} step={1} display={String(stalls)} hint={`${usd(STALL)} average per stall`} />
               <Slider label="Delegate passes" value={passes} set={setPasses} min={0} max={2000} step={10} display={String(passes)} hint={`${usd(PASS)} per pass`} />
               <Slider label="Sponsors" value={sponsors} set={setSponsors} min={0} max={10} step={1} display={String(sponsors)} hint={`${usd(SPONSOR)} per package`} />
-              <Slider label="Venue, catering, build" value={costs} set={setCosts} min={20000} max={250000} step={5000} display={usd(costs)} hint="Costs post when a purchase order is raised" />
+              <Slider label="Venue, catering, build" value={costs} set={setCosts} min={20000} max={250000} step={5000} display={usd(costs)} hint="Costs post the moment an expense is logged" />
             </div>
             <div className="sg-card">
               <ul className="sg-ledger">
@@ -148,7 +148,7 @@ export function ProfitMeter() {
               </div>
               <p className="sg-note">
                 {net >= 0
-                  ? "In profit. The real ledger also raises tax-ready invoices for you."
+                  ? "In profit. The real ledger tracks it live for you."
                   : `Short by ${usd(-net)}. Sell more passes or stalls to break even.`}{" "}
                 Example prices, not your numbers.
               </p>

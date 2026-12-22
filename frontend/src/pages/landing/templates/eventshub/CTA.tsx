@@ -14,7 +14,7 @@ export function CTA({ onShowLogin, onContactUs }: CTASectionProps) {
             <span className="eh-swoon eh-limet">one link</span>.
           </h2>
           <p className="eh-lede">
-            Set it up in an afternoon, put it on your own domain, and take the
+            Set it up quickly, put it on your own domain, and take the
             first booking tonight.
           </p>
           <div className="eh-cta-btns">

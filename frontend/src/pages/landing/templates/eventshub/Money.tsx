@@ -64,18 +64,18 @@ export function Money() {
             <ScrollReveal>
               <div className="eh-notes">
                 <div>
-                  <h3>Invoices raise themselves.</h3>
+                  <h3>One sheet for income and costs.</h3>
                   <p className="eh-lede" style={{ fontSize: 15 }}>
-                    Every booking issues a tax-ready invoice the moment it is
-                    paid. Supplier bills go on the same sheet, so income and
+                    Sponsors get an invoice by email once their payment is
+                    verified. Expenses go on the same sheet, so income and
                     expense never live in two places.
                   </p>
                 </div>
                 <div>
                   <h3>Refunds without the spreadsheet.</h3>
                   <p className="eh-lede" style={{ fontSize: 15 }}>
-                    Cancel a booking and the stall goes back on the map, the
-                    invoice reverses, and the ledger corrects itself.
+                    Cancel a booking and the stall goes back on the map for the
+                    next person to book.
                   </p>
                 </div>
               </div>

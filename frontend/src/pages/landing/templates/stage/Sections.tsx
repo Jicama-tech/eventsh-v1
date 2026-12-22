@@ -43,7 +43,7 @@ const AUDIENCES = [
       "A clickable floor plan with tiered prices",
       "Power and Wi-Fi priced into checkout",
       "A separate form for exhibitors, visitors and sponsors",
-      "Supplier quotes and purchase orders",
+      "Supplier quotes and expense tracking",
       "Income, expense and net position, live",
     ],
   },
@@ -70,7 +70,7 @@ const AUDIENCES = [
       "Round-table seating with a plan to follow",
       "A ceremony timeline for every ritual and meal",
       "A shared gallery for everyone's photos",
-      "An assistant you can ask about your guests",
+      "Email updates sent from your own address",
     ],
   },
   {
@@ -82,7 +82,7 @@ const AUDIENCES = [
       "Approval gates before anyone is confirmed",
       "Coupon links you can share with one tap",
       "Agents with their own referral links",
-      "Dynamic QR, bank transfer, cards and wallets",
+      "Dynamic QR, bank transfer and cards",
       "Custom fields for each role",
     ],
   },
@@ -176,7 +176,7 @@ export function Modules() {
               Twelve things you used to <em>juggle</em>.
             </>
           }
-          intro="Tickets, stalls, speakers, sponsors, check-in and payouts, all in one place. Pick a format and switch on only what you need."
+          intro="Tickets, stalls, speakers, sponsors, check-in and payouts, all in one place. Switch on only what you need."
         />
         <Reveal delay={80}>
           <div className="sg-grid">
@@ -261,7 +261,7 @@ export function HowItWorks() {
           eyebrow="Rollout"
           title={
             <>
-              Live in an <em>afternoon</em>.
+              Live in <em>five steps</em>.
             </>
           }
           intro="Five steps from a blank page to a link that takes bookings."
