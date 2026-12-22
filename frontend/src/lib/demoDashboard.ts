@@ -36,7 +36,17 @@ export function blockDemoWrites(): () => void {
     const url = input instanceof Request ? input.url : String(input);
     const reading =
       ["GET", "HEAD", "OPTIONS"].includes(method) || url.includes("/chatbot/");
-    if (reading) return realFetch(input, init);
+    if (reading) {
+      // Some reads are public and send no token. Send it anyway, so the
+      // backend knows to mask private details for this demo session.
+      const token = sessionStorage.getItem("token");
+      if (!token || input instanceof Request || !url.startsWith(__API_URL__))
+        return realFetch(input, init);
+      const headers = new Headers(init?.headers);
+      if (!headers.has("Authorization"))
+        headers.set("Authorization", `Bearer ${token}`);
+      return realFetch(input, { ...init, headers });
+    }
     window.dispatchEvent(new Event(DEMO_WRITE_EVENT));
     return Promise.resolve(
       new Response(
