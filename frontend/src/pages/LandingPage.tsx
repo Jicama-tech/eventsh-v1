@@ -1,7 +1,6 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import Footer from "@/components/ui/footer";
 import { TestimonialsCarousel } from "@/components/landing/TestimonialsCarousel";
-import { PublicChatbot } from "@/components/landing/PublicChatbot";
 import { startDemoDashboard } from "@/lib/demoDashboard";
 import { useState, useEffect } from "react";
 import { getLandingTemplate, ShowcaseEvent } from "@/pages/landing/templates";
@@ -92,9 +91,6 @@ const LandingPage = () => {
 
       {template.Footer ? <template.Footer /> : <Footer />}
 
-      {/* Public AI chatbot — FAQ + first-event onboarding (inline Google
-          auth). Mounted last so the bubble sits above every section. */}
-      <PublicChatbot mode="floating" />
     </div>
   );
 };

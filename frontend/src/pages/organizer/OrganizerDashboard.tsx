@@ -62,7 +62,6 @@ import { lazy, Suspense } from "react";
 import { EventfrontTemplate } from "./EventfrontTemplate";
 import DashboardOverview from "@/components/organizer/DashboardOverview";
 import { OrganizerAnalyticsCharts } from "@/components/organizer/OrganizerAnalyticsCharts";
-import { ChatbotWidget } from "@/components/organizer/ChatbotWidget";
 import DemoPrompt from "@/components/user/DemoPrompt";
 import { ModuleGate } from "@/components/ui/ModuleGate";
 import { FaWhatsapp } from "react-icons/fa";
@@ -1229,8 +1228,8 @@ export function OrganizerDashboard({
       )}
       {/* Header */}
       <header className="safe-t border-b bg-card sticky top-0 z-50 flex-shrink-0">
-        <div className="flex h-14 sm:h-16 items-center justify-between px-4 sm:px-6">
-          <div className="flex items-center space-x-2">
+        <div className="flex h-14 sm:h-16 items-center justify-between gap-2 px-3 sm:px-6">
+          <div className="flex items-center space-x-2 min-w-0 flex-1">
             {/* Mobile menu button — Individuals have a sidebar too now */}
             <Button
               variant="buttonOutline"
@@ -1245,16 +1244,16 @@ export function OrganizerDashboard({
               )}
             </Button>
 
-            <CalendarDays className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
+            <CalendarDays className="h-6 w-6 sm:h-8 sm:w-8 text-primary flex-shrink-0" />
             <h1 className="text-lg sm:text-xl font-bold hidden sm:block">
               {isIndividual ? "EventSH" : OrganizationName}
             </h1>
-            <h1 className="text-base font-bold sm:hidden truncate max-w-[150px]">
+            <h1 className="text-base font-bold sm:hidden truncate min-w-0">
               {isIndividual ? "EventSH" : OrganizationName}
             </h1>
           </div>
 
-          <div className="flex items-center space-x-2 sm:space-x-4">
+          <div className="flex items-center gap-1.5 sm:gap-4 flex-shrink-0">
             {/* Theme and language sit ahead of the page actions so they stay
                 in the same place for organizers and Individuals alike, whose
                 header actions differ below. */}
@@ -1947,22 +1946,6 @@ export function OrganizerDashboard({
         </AlertDialogContent>
       </AlertDialog>
 
-      {/* Floating EventSH AI bubble — the only way into the assistant for
-          organizers and Individuals alike. It sits outside <Tabs> and is not
-          keyed on activeTab, so it stays mounted across tab switches and the
-          conversation survives navigation. Mount it exactly once: a second
-          live instance would keep its own separate transcript. */}
-      <ChatbotWidget
-        isIndividual={isIndividual}
-        onOpenOrganizerRegister={handleOpenOrganizerRegister}
-        navItems={sidebarItems
-          .filter((n) => isTabAllowedForOperator(n.id) && isTabVisible(n.id))
-          .map((n) => ({ id: n.id, label: n.label, icon: n.icon }))}
-        onNavigate={requestTabChange}
-        onOpenEventForm={handleOpenEventForm}
-        onOpenAddVisitor={handleOpenAddVisitor}
-        onOpenAddExhibitor={handleOpenAddExhibitor}
-      />
     </div>
   );
 }
