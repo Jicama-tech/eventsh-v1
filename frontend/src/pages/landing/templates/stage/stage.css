@@ -441,3 +441,10 @@ button.sg-cell:hover { border-color: var(--accent); transform: translateY(-2px);
 .sd-nav.n { background: var(--accent); color: #fff; border-color: var(--accent); }
 .sd-count { text-align: center; font-size: 12px; color: var(--muted); margin-top: .4rem; }
 [dir="rtl"] .rtl-flip { transform: scaleX(-1); }
+
+/* Autoplay polish: stalls pop when taken, the total and net glow as they move. */
+@keyframes sg-pop { 0% { transform: scale(.9); } 55% { transform: scale(1.06); } 100% { transform: scale(1); } }
+.sg-cell.pick { animation: sg-pop .45s cubic-bezier(.2, .8, .2, 1); }
+.sg-bars i { transition-duration: .12s; }
+.sg-slider input { transition: none; }
+@media (prefers-reduced-motion: reduce) { .sg-cell.pick { animation: none; } }

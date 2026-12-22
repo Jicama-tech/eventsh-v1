@@ -1,11 +1,22 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { usd } from "../eventshub/data";
 import { Reveal } from "./Reveal";
+import { reducedMotion, useInView, useTakeover } from "./useAutoplay";
 
 const STALL = 3500;
 const PASS = 180;
 const SPONSOR = 8000;
+
+// Scenes the meter drifts through: [stalls, passes, sponsors, costs].
+const SCENES: [number, number, number, number][] = [
+  [24, 400, 3, 85000],
+  [8, 120, 0, 120000],
+  [42, 900, 6, 140000],
+  [30, 1500, 8, 210000],
+  [14, 260, 2, 60000],
+];
+const ease = (x: number) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
 
 function Slider({
   label,
@@ -52,6 +63,40 @@ export function ProfitMeter() {
   const [passes, setPasses] = useState(400);
   const [sponsors, setSponsors] = useState(3);
   const [costs, setCosts] = useState(85000);
+  const [ref, seen] = useInView<HTMLDivElement>();
+  const [paused, touch] = useTakeover();
+  const cur = useRef<number[]>([24, 400, 3, 85000]);
+  cur.current = [stalls, passes, sponsors, costs];
+  const auto = seen && !paused && !reducedMotion();
+
+  // Slide smoothly from one scene to the next, forever, until touched.
+  useEffect(() => {
+    if (!auto) return;
+    let raf = 0;
+    let hold = 0;
+    let scene = 0;
+    const glide = () => {
+      scene = (scene + 1) % SCENES.length;
+      const from = [...cur.current];
+      const to = SCENES[scene];
+      const t0 = performance.now();
+      const frame = (now: number) => {
+        const k = ease(Math.min(1, (now - t0) / 2400));
+        setStalls(Math.round(from[0] + (to[0] - from[0]) * k));
+        setPasses(Math.round((from[1] + (to[1] - from[1]) * k) / 10) * 10);
+        setSponsors(Math.round(from[2] + (to[2] - from[2]) * k));
+        setCosts(Math.round((from[3] + (to[3] - from[3]) * k) / 5000) * 5000);
+        if (k < 1) raf = requestAnimationFrame(frame);
+        else hold = window.setTimeout(glide, 1300);
+      };
+      raf = requestAnimationFrame(frame);
+    };
+    hold = window.setTimeout(glide, 600);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(hold);
+    };
+  }, [auto]);
 
   const stallsIn = stalls * STALL;
   const passesIn = passes * PASS;
@@ -76,7 +121,7 @@ export function ProfitMeter() {
           </div>
         </Reveal>
         <Reveal delay={80}>
-          <div className="sg-meter">
+          <div className="sg-meter" ref={ref} onPointerDown={touch} onKeyDown={touch}>
             <div className="sg-card">
               <Slider label="Stalls sold" value={stalls} set={setStalls} min={0} max={60} step={1} display={String(stalls)} hint={`${usd(STALL)} average per stall`} />
               <Slider label="Delegate passes" value={passes} set={setPasses} min={0} max={2000} step={10} display={String(passes)} hint={`${usd(PASS)} per pass`} />
