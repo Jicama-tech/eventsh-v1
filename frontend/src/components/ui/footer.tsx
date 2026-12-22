@@ -17,7 +17,7 @@ const Footer = () => {
                   E
                 </span>
               </div>
-              <span className="font-bold text-xl">Eventsh</span>
+              <span className="font-bold text-xl">EventSH</span>
             </div>
             <p className="text-primary-foreground/80 text-sm leading-relaxed">
               Your complete solution for event management and e-commerce. Scale
@@ -172,7 +172,7 @@ const Footer = () => {
 
         <div className="border-t border-primary-foreground/20 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-primary-foreground/60 text-sm">
-            © 2025 Eventsh. All rights reserved. Powered By{" "}
+            © 2026 EventSH. All rights reserved. Powered By{" "}
             <a href="https://jicama.tech" className="text-white text-l">
               Jicama.tech
             </a>

@@ -814,16 +814,16 @@ export function OrganizerStorefrontCustomizer({
     <div className="min-h-screen bg-background">
       {/* Header */}
       <div className="border-b bg-card">
-        <div className="flex items-center justify-between max-w-7xl mx-auto">
-          <div className="flex items-center space-x-4">
-            <div>
-              <h1 className="text-3xl font-bold">{t("Organization Store Customizer")}</h1>
+        <div className="flex flex-col gap-3 p-4 sm:p-0 sm:flex-row sm:items-center sm:justify-between max-w-7xl mx-auto">
+          <div className="flex items-center space-x-4 min-w-0">
+            <div className="min-w-0">
+              <h1 className="text-xl sm:text-3xl font-bold">{t("Organization Store Customizer")}</h1>
               <p className="text-sm text-muted-foreground">
                 Design your perfect store experience
               </p>
             </div>
           </div>
-          <div className="flex items-center space-x-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             {/* Settings / Preview toggle */}
             <div className="flex bg-muted rounded-lg p-1">
               <button

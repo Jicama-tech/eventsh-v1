@@ -32,7 +32,7 @@ const Navbar = () => {
                 E
               </span>
             </div>
-            <span className="font-bold text-xl text-foreground">Eventsh</span>
+            <span className="font-bold text-xl text-foreground">EventSH</span>
           </Link>
 
           {/* Desktop Navigation */}

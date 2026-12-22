@@ -24,7 +24,7 @@ export function AboutUsPage() {
           </Button>
         </div>
         <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold mb-4">About EventFlow</h2>
+          <h2 className="text-4xl font-bold mb-4">About EventSH</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Our mission is to create a seamless and vibrant ecosystem for event
             organizers, shopkeepers, and attendees to connect and thrive.
@@ -38,7 +38,7 @@ export function AboutUsPage() {
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground">
-                At EventFlow, we envision a world where planning and attending
+                At EventSH, we envision a world where planning and attending
                 events is effortless and rewarding for everyone. We believe in
                 the power of community and connection, and our platform is built
                 to facilitate these experiences. We are dedicated to providing

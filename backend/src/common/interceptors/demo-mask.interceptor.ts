@@ -54,9 +54,13 @@ export class DemoMaskInterceptor implements NestInterceptor {
         demo = false;
       }
     }
-    if (!demo) return next.handle();
     return next.handle().pipe(
       map((data) => {
+        // Demo sessions are masked throughout. Anyone else only gets masking
+        // on the public page of a demo event, whose organizer is the demo's.
+        const demoEvent =
+          data?.isDemo === true || data?.data?.isDemo === true;
+        if (!demo && !demoEvent) return data;
         // Files and streams are left as they are.
         const plain =
           data &&

@@ -55,11 +55,11 @@ const blogPosts: BlogPost[] = [
   },
   {
     id: "5",
-    title: "Eventsh Platform Update: New Features for Q4",
+    title: "EventSH Platform Update: New Features for Q4",
     excerpt:
       "We're excited to announce new features including advanced analytics, custom integrations, and more.",
     category: "news",
-    author: "Eventsh Team",
+    author: "EventSH Team",
     date: "Nov 20, 2024",
     readTime: "3 min read",
     image:
