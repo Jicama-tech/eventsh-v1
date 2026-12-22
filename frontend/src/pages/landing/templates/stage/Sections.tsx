@@ -163,39 +163,12 @@ export function Replaces() {
   );
 }
 
-/* ---------------- marquee + the twelve capabilities ---------------- */
-
-const ROW_A = ["Expo", "प्रदर्शनी", "પ્રદર્શન", "கண்காட்சி", "ప్రదర్శన", "প্রদর্শনী", "ಪ್ರದರ್ಶನ", "പ്രദർശനം", "ਪ੍ਰਦਰਸ਼ਨੀ"];
-const ROW_B = ["Wedding", "विवाह", "લગ્ન", "திருமணம்", "పెళ్లి", "বিয়ে", "ಮದುವೆ", "വിവാഹം", "ਵਿਆਹ"];
-
-function Marquee({ words, reverse }: { words: string[]; reverse?: boolean }) {
-  return (
-    <div className={`sg-marq${reverse ? " rev" : ""}`} aria-hidden="true">
-      <div className="sg-marq-t">
-        {[0, 1].map((k) => (
-          <div key={k}>
-            {words.map((w, n) => (
-              <span key={`${k}-${n}`} className={n % 3 === 1 ? "i" : undefined}>
-                {w}
-              </span>
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
+/* ---------------- the twelve capabilities ---------------- */
 
 export function Modules() {
   return (
     <section className="sg-sec" id="features">
       <div className="sg-wrap">
-        <Reveal>
-          <div style={{ marginBottom: "3.5rem" }}>
-            <Marquee words={ROW_A} />
-            <Marquee words={ROW_B} reverse />
-          </div>
-        </Reveal>
         <Head
           eyebrow="Everything under one link"
           title={
