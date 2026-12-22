@@ -54,7 +54,7 @@ export function TermsAndConditionsPage() {
               </CardTitle>
             </div>
             <p className="text-center text-xs text-slate-500 uppercase tracking-widest font-semibold">
-              Last Updated: August 11, 2024
+              Last Updated: December 22, 2026
             </p>
           </CardHeader>
 
@@ -70,7 +70,7 @@ export function TermsAndConditionsPage() {
                 <p>
                   Welcome to <strong>EventSH!</strong> These Terms of Service
                   ("Terms") constitute a legally binding agreement between you
-                  ("User," "you") and <strong>EventSH</strong> ("we," "us,"
+                  ("User," "you") and <strong>EventSH</strong>, operated by Jicama Tech Pte. Ltd., Singapore ("we," "us,"
                   "our") governing your access to and use of our website and all
                   related services. By accessing or using our services, you
                   confirm that you have read, understood, and agree to be bound
