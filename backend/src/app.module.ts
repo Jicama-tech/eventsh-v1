@@ -1,8 +1,9 @@
 import { Module } from "@nestjs/common";
-import { APP_GUARD } from "@nestjs/core";
+import { APP_GUARD, APP_INTERCEPTOR } from "@nestjs/core";
 import { MongooseModule } from "@nestjs/mongoose";
 import { ConfigModule } from "@nestjs/config";
 import { DemoReadonlyGuard } from "./common/guards/demo-readonly.guard";
+import { DemoMaskInterceptor } from "./common/interceptors/demo-mask.interceptor";
 import { ScheduleModule } from "@nestjs/schedule";
 import { ThrottlerModule } from "@nestjs/throttler";
 import { AuthModule } from "./modules/auth/auth.module";
@@ -135,6 +136,8 @@ import { ComboxIntegrationModule } from "./modules/combox-integration/combox-int
   providers: [
     // Read-only demo sessions can never mutate real data via the API.
     { provide: APP_GUARD, useClass: DemoReadonlyGuard },
+    // ...and never see the demo account's contact or payout details.
+    { provide: APP_INTERCEPTOR, useClass: DemoMaskInterceptor },
   ],
 })
 export class AppModule {}

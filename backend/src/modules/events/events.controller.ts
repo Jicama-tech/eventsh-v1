@@ -858,7 +858,8 @@ export class EventsController {
           name: isPersonal ? "Demo Couple" : "Demo Organization",
           // Email lets the individual chatbot resolve the demo wedding as "my
           // events" (it looks the backing organizer up by email).
-          email: resolved.email || undefined,
+          // Only that case needs it: a token's contents are readable by anyone.
+          email: (isPersonal && resolved.email) || undefined,
           organizationName:
             resolved.orgName || (isPersonal ? "Our Wedding" : "Demo Organization"),
           demo: true,
