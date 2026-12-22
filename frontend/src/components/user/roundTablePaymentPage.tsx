@@ -295,7 +295,7 @@ const RoundTablePaymentPage = () => {
                 <CardContent className="text-center space-y-4">
                   {!showQR ? (
                     <Button
-                      className="w-full py-6 text-lg font-bold bg-blue-600 hover:bg-blue-700 rounded-xl"
+                      className="w-full h-auto whitespace-normal py-4 sm:py-6 text-base sm:text-lg font-bold bg-blue-600 hover:bg-blue-700 rounded-xl"
                       onClick={() => setShowQR(true)}
                     >
                       Generate Payment QR for {formatPrice(totalAmount)}
