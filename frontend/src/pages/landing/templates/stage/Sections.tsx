@@ -176,7 +176,7 @@ export function Modules() {
               Twelve things you used to <em>juggle</em>.
             </>
           }
-          intro="No add-ons to buy separately. Pick a format and each of these is already switched on."
+          intro="Tickets, stalls, speakers, sponsors, check-in and payouts, all in one place. Pick a format and switch on only what you need."
         />
         <Reveal delay={80}>
           <div className="sg-grid">
